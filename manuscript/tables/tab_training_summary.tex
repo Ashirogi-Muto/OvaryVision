@@ -1,0 +1,22 @@
+% 9-Run Segmentation Training Details
+\begin{table}[t]
+\centering
+\caption{\textbf{Execution and Checkpoint Selection across the Nine Segmentation Runs.} All runs trained for $40$ epochs on an NVIDIA RTX PRO 6000 Blackwell GPU ($512 \times 512$, batch size 8, AMP FP16). Best checkpoints selected strictly by minimum validation loss on the $N=150$ internal cluster-preserved validation partition.}
+\label{tab:training_summary}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Run Identifier} & \textbf{Seed} & \textbf{Best Epoch} & \textbf{Best Val Loss} & \textbf{GPU Time (min)} \\
+\midrule
+Arm A (Raw) & 42 & 29 & 0.1352 & 11.78 \\
+Arm B (Inpainted) & 42 & 33 & 0.1339 & 57.15 \\
+Arm C (Masked) & 42 & 32 & 0.1319 & 12.51 \\
+Arm A (Raw) & 1337 & 23 & 0.1280 & 11.68 \\
+Arm B (Inpainted) & 1337 & 29 & 0.1297 & 54.51 \\
+Arm C (Masked) & 1337 & 40 & 0.1405 & 12.34 \\
+Arm A (Raw) & 2026 & 16 & 0.1322 & 11.63 \\
+Arm B (Inpainted) & 2026 & 17 & 0.1451 & 54.37 \\
+Arm C (Masked) & 2026 & 39 & 0.1306 & 12.36 \\
+\bottomrule
+\end{tabular}
+\end{table}

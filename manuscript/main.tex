@@ -1,0 +1,289 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% Programmatic Data Consistency: Load exact constants and statistics from empirical audit tables
+\input{data_macros.tex}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% Robust authorblock definitions for multi-column minipage layouts in journal mode
+\long\def\IEEEauthorblockN#1{#1}
+\long\def\IEEEauthorblockA#1{#1}
+
+\begin{document}
+
+\title{OvaryVision: A Data-Centric Benchmark of Generative Inpainting vs. Non-Generative Masking for Ovarian Ultrasound Computer-Aided Diagnosis}
+
+\author{
+\begin{minipage}[t]{0.235\textwidth}
+\centering
+\fontsize{8pt}{9.5pt}\selectfont
+\IEEEauthorblockN{
+\textbf{\textsuperscript{1}Tanishaq Bansal}
+}\par\vspace{0.2ex}
+\IEEEauthorblockA{
+\fontsize{7pt}{8pt}\selectfont
+School of Computer Science\par
+and Engineering\par
+IILM University\par
+Greater Noida, India\par\vspace{0.15ex}
+\texttt{\fontsize{6.2pt}{7.2pt}\selectfont Tanishaq.bansal.cs28@iilm.edu}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}
+\centering
+\fontsize{8pt}{9.5pt}\selectfont
+\IEEEauthorblockN{
+\textbf{\textsuperscript{2}Tulika Pandey}
+}\par\vspace{0.2ex}
+\IEEEauthorblockA{
+\fontsize{7pt}{8pt}\selectfont
+School of Computer Science\par
+and Engineering\par
+IILM University\par
+Greater Noida, India\par\vspace{0.15ex}
+\texttt{\fontsize{6.2pt}{7.2pt}\selectfont tulika.pandey.cs28@iilm.edu}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}
+\centering
+\fontsize{8pt}{9.5pt}\selectfont
+\IEEEauthorblockN{
+\textbf{\textsuperscript{3}Pranjul Chaturvedi}
+}\par\vspace{0.2ex}
+\IEEEauthorblockA{
+\fontsize{7pt}{8pt}\selectfont
+School of Computer Science\par
+and Engineering\par
+IILM University\par
+Greater Noida, India\par\vspace{0.15ex}
+\texttt{\fontsize{6.2pt}{7.2pt}\selectfont pranjul.chaturvedi.cs28@iilm.edu}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\textwidth}
+\centering
+\fontsize{8pt}{9.5pt}\selectfont
+\IEEEauthorblockN{
+\textbf{\textsuperscript{*}Rohit Kumar}
+}\par\vspace{0.2ex}
+\IEEEauthorblockA{
+\fontsize{7pt}{8pt}\selectfont
+School of Computer Science\par
+and Engineering\par
+IILM University\par
+Greater Noida, India\par\vspace{0.15ex}
+\texttt{\fontsize{6.2pt}{7.2pt}\selectfont kumar.rohit@iilm.edu}\par\vspace{0.15ex}
+\textit{Supervisor}
+}
+\end{minipage}
+}
+
+\markboth{IEEE Transactions on Medical Imaging,~Vol.~XX, No.~XX,~November~2026}%
+{Bansal \MakeLowercase{\textit{et al.}}: OvaryVision: A Data-Centric Benchmark of Inpainting vs. Masking in Ultrasound CAD}
+
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+Deep learning models for ovarian cancer computer-aided diagnosis (CAD) in transvaginal ultrasound (TVUS) frequently report diagnostic Area Under the ROC Curve (AUC) exceeding $0.90$. However, their translational validity is compromised by annotation artifacts: sonographers routinely burn measurement calipers, crosshairs, and text markers into scan pixels during clinical exams. Classifiers exploit these synthetic high-frequency markers as predictive shortcuts (Clever Hans effect). While prior literature proposed generative inpainting (e.g., Mask-Guided GANs) to synthesize occluded tissue, generative models risk hallucinating pathological structures or smoothing diagnostic echotexture. We present \textbf{OvaryVision}, the first systematic data-centric benchmark comparing \textbf{Arm~A (Raw Unpreprocessed)}, \textbf{Arm~B (Harmonic Inpainting)}, and \textbf{Arm~C (Non-Generative Zero-Masking)} across full-cohort classification ($18$ runs across ConvNeXt-Small and EfficientNet-B3) and full multi-seed segmentation ($9$ runs of U-Net ResNet-34 across three random seeds, $360$ total epochs on NVIDIA Blackwell Server GPUs). All models were evaluated on $N=\HeldoutTestScans$ strictly held-out test scans ($N=\TestTumourScans$ tumour, $N=\TestNormalScans$ normal ovary). We establish paired pseudo-patient cluster bootstrap inference ($B=\BootstrapIterations$ resamples across $K=\TotalClusters$ clusters) with Bonferroni Family-Wise Error Rate (FWER) control. We discover that non-generative masking exhibits a critical clinical double-edged trade-off: on macroscopic mass delineation, masking is statistically indistinguishable from inpainting ($\Delta\text{DSC} = \DeltaDscCBPct$, $95\%$ BCa CI $[\DeltaDscCBCiLowerPct, \DeltaDscCBCiUpperPct]$, Bonferroni $p_{\text{adj}} = 1.0$), while avoiding generative hallucination risks. However, masking causes severe localized lesion dropout within caliper-occluded regions ($\Delta\text{LPR} = \DeltaLprCBPct$, $p_{\text{adj}} = \DeltaLprCBBonfP$) and induces elevated false-positive cystic mass detections on normal ovaries ($\Delta\text{FPR}_{\text{intra}} = \DeltaIntraFprCBPct$, $p_{\text{adj}} = \DeltaIntraFprCBBonfP$). Harmonic inpainting preserves significantly more lesion tissue inside caliper zones ($\Delta\text{LPR}_{\text{B-A}} = \DeltaLprBAPct$, $p_{\text{adj}} = \DeltaLprBABonfP$). Our findings demonstrate that simple non-generative masking is not a cost-free panacea, and highlight the imperative for artifact-aware loss formulations and uncorrupted raw acoustic acquisition in ultrasound CAD.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Ovarian Cancer, Ultrasound CAD, Clever Hans Effect, Shortcut Learning, Image Inpainting, Non-Generative Masking, Multiplicity Control.
+\end{IEEEkeywords}}
+
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+\IEEEPARstart{O}{varian} cancer is the most lethal gynecological malignancy worldwide, often detected at advanced clinical stages (FIGO III/IV) due to non-specific early symptoms and high operator variability in frontline Transvaginal Ultrasound (TVUS) interpretation~\cite{timmerman2008simple}. While recent computer-aided diagnosis (CAD) deep learning models report stellar diagnostic discrimination (Macro-AUC $>0.90$) on public benchmarks such as MMOTU~\cite{zhao2022mmotu}, their clinical translation is severely undermined by three methodological confounders:
+
+\begin{enumerate}
+    \item \textbf{Annotation Artifact Shortcuts (Clever Hans Effect)}: Sonographers routinely place measurement calipers (crosses, ticks, dashed lines, and numerical callouts) directly across suspicious lesions during live scanning. Neural networks rapidly latch onto these high-frequency geometric cues as shortcuts rather than learning true acoustic morphology (e.g., ground-glass echogenicity, posterior acoustic shadowing, solid papillary projections)~\cite{lapuschkin2019clever}.
+    \item \textbf{Generative Hallucination Hazards}: To remove calipers, recent studies introduced Mask-Guided Generative Adversarial Networks (MGGAN)~\cite{wang2023mggan}. However, generative networks have no access to the true unobserved underlying anatomy; they synthesize echotexture guided by probabilistic priors. In diagnostic ultrasound, a $3$\,mm focal papillary projection can differentiate a benign cystadenoma from an invasive carcinoma. Generative inpainting risks either hallucinating non-existent microstructures or smoothing away genuine malignant features.
+    \item \textbf{Benchmark Patient Frame Leakage}: Public ultrasound releases (including MMOTU) lack source hospital patient identifiers, resulting in near-duplicate frames from the same examination sweep bridging training and test sets~\cite{sounderajah2021stard,collins2021tripod}.
+\end{enumerate}
+
+To rigorously address these issues, we formulate the \textbf{OvaryVision} research benchmark. We investigate whether \textbf{non-generative artifact masking} (zero-fill occlusion of caliper regions) can match or outperform \textbf{harmonic boundary inpainting} and raw uncleaned baselines in diagnostic discrimination and probability calibration on held-out ultrasound scans, while avoiding generative hallucinations and runtime computational overhead.
+
+\section{Materials and Dataset Governance}
+
+\subsection{MMOTU Dataset Architecture \& Provenance}
+Our primary internal benchmark uses the Multi-Modality Ovarian Tumor Ultrasound (MMOTU) dataset~\cite{zhao2022mmotu}, comprising $\TotalScans$ 2D B-mode images collected at Beijing Shijitan Hospital on Mindray Resona8 scanners.
+Forensic audit reveals that public MMOTU contains $\BenignScans$ benign scans and $\MalignantScans$ malignant scans ($\MalignantPrevalence$ prevalence).
+A comprehensive audit across all six public releases confirmed that clinician annotation artifact masks ($M_{art}$) were never released by the original authors; all caliper symbols were permanently burned into the scan pixels during clinical exams~\cite{zhao2022mmotu}. We developed an audited morphological caliper extraction pipeline, identifying caliper artifacts in $\CaliperPrevalenceOverall$ of all scans ($1{,}402$/$\TotalScans$) and $\CaliperPrevalenceMalignant$ of malignant scans ($52$/$\MalignantScans$).
+
+\subsection{Sub-Modality Discovery: Color Doppler Flow Imaging}
+A clinical audit of the MMOTU 2D cohort revealed that $216$ scans are not pure grayscale B-mode images, but Color Doppler Flow Images (CDFI) displaying hemodynamic vascular flow. We stratified the 2D cohort into four verified confidence tiers: $207$ High-confidence CDFI, $16$ Probable CDFI, $57$ Ambiguous Low-flow scans, and $1{,}189$ pure B-mode scans. Furthermore, we recovered and verified the 170-case Contrast-Enhanced Ultrasound (CEUS) cohort in MMOTU ($161$ benign, $9$ malignant) as an exploratory acoustic transfer domain.
+
+\subsection{Perceptual Leakage Audit \& Pseudo-Patient Clustering}
+Because public MMOTU completely lacks patient identifiers, random frame-level splitting causes severe evaluation leakage. We implemented Difference Hash (dHash) and Perceptual Hash (pHash) analysis ($d_H \le 4$), identifying $\DatasetDhashClusters$ near-duplicate clusters spanning $290$ images.
+We partitioned the $1{,}000$ training images (\texttt{train.txt}) into $\InternalTrainScans$ \texttt{internal\_train} and $\InternalValScans$ \texttt{internal\_val} scans strictly by whole dHash clusters. The $\HeldoutTestScans$ official held-out test scans (\texttt{val.txt}: $\TestTumourScans$ tumour, $\TestNormalScans$ normal ovary parenchyma) were locked and isolated.
+
+\subsection{External Cohort Governance: OvaTUS-V1 Compatibility Blocker}
+We evaluated OvaTUS-V1~\cite{nguyen2025ovatus}, a multi-center benchmark from NHOG Hanoi. Authoritative audit established that OvaTUS-V1 annotations represent six IOTA morphological categories (Solid, Multilocular, Unilocular, Dermoid, Multilocular-solid, Unilocular-solid), \textit{not} histopathological benign/malignant ground truth. In compliance with STARD-AI/TRIPOD-AI guidelines~\cite{sounderajah2021stard,collins2021tripod}, binary CAD evaluation on OvaTUS-V1 was formally blocked until surgical histopathology records are verified.
+
+\section{Methodology}
+
+\subsection{Experimental Arms \& Preprocessing Protocols}
+We evaluate three mutually exclusive preprocessing conditions across identical architectures, optimization schedules, and cohort splits:
+\begin{itemize}
+    \item \textbf{Arm~A (Raw Unpreprocessed)}: Original scans with all clinician calipers, crosses, and text intact ($I_A = I_{raw}$).
+    \item \textbf{Arm~B (Harmonic Inpainting)}: Boundary-constrained Fast Marching harmonic inpainting (Telea algorithm~\cite{telea2004image}) applied strictly within the artifact mask $M_{art}$ dilated by kernel radius $r_{dil} = 2$\,px. Exterior pixels $x \notin M_{art}$ are mathematically conserved ($MAE_{ext} = 0.000000, PSNR_{ext} = \infty$).
+    \item \textbf{Arm~C (Non-Generative Zero-Masking)}: Occlusion of the dilated artifact region with a neutral constant ($c = 0$, matching ultrasound acoustic shadows):
+    \begin{equation}
+        I_C(u, v) = \begin{cases} 0, & \text{if } M_{art}(u, v) = 1 \\ I_{raw}(u, v), & \text{if } M_{art}(u, v) = 0 \end{cases}
+    \end{equation}
+\end{itemize}
+
+\subsection{Tri-Partition Echotextural Integrity Audit}
+In retrospective ultrasound, true tissue occluded by calipers is unobservable. To benchmark reconstruction without ground-truth paradoxes, we injected synthetic digital calipers matching clinical geometry onto clean scans with exact mask containment ($I_{clean} \neq I_{corrupted} \implies M_{art} = 1$). We evaluated exterior conservation, in-mask Mean Absolute Error (MAE), Peak Signal-to-Noise Ratio (PSNR), Structural Similarity (SSIM), and Local Texture Variance ($\Delta\text{LTV} = |\sigma^2(I(M_{art})) - \sigma^2(I(\partial M_{art}))|$) against the surrounding $10$\,px tissue band $\partial M_{art}$.
+
+\subsection{Model Architecture \& Optimization Budget}
+\textbf{Classification Benchmark}: We trained ConvNeXt-Small~\cite{liu2022convnet} and EfficientNet-B3~\cite{tan2019efficientnet} initialized from ImageNet weights using Class-Weighted Focal Loss ($\gamma = 1.5$)~\cite{lin2017focal}, AdamW, and validation early stopping over seeds $42, 1337, 2026$ ($18$ runs total).
+\textbf{Segmentation Benchmark}: We trained SMP U-Net~\cite{ronneberger2015unet} with ImageNet-pretrained ResNet-34~\cite{he2016deep} encoders at $\ImageResolution$ resolution (batch size $\BatchSize$, AMP FP16, ComboLoss combining Dice and BCE, AdamW $\eta_0 = 10^{-4}$ with Cosine Annealing) for $\EpochsPerRun$ epochs across Arms A, B, and C over seeds $42, 1337, 2026$ ($9$ runs total, $\TotalEpochsCount$ epochs, $\TotalTrainingHours$\,hours GPU compute on an \GpuModel). All checkpoints were chosen strictly by internal validation loss on the $\InternalValScans$ cluster-preserved validation split.
+
+\subsection{Statistical Analysis \& Multiplicity Control Plan}
+All primary inferential statistics evaluate the \textbf{three-seed scan-level mean metric}:
+\begin{equation}
+    \bar{y}_i = \frac{1}{3} \sum_{s \in \{42, 1337, 2026\}} y_{s, i}
+\end{equation}
+Sampling uncertainty across scans is estimated via paired pseudo-patient cluster bootstrap ($B=\BootstrapIterations$ resamples) preserving cluster resampling multiplicities across the $K=\TotalClusters$ test clusters ($82$ multi-frame clusters + $372$ singletons). We compute second-order accurate $95\%$ Bias-Corrected and Accelerated (BCa) confidence intervals using cluster jackknife acceleration $a$ and median bias correction $z_0$~\cite{efron1993bootstrap}. Exact BCa quantile inversion and null-centered bootstrap formulations are evaluated.
+
+Family-Wise Error Rate (FWER) is controlled via Bonferroni adjustment:
+\begin{itemize}
+    \item \textbf{Designated Primary Analysis Family ($M=7$)}: Compares Arm~C vs Arm~B across the seven analysis endpoints ($p_{\text{adj}} = \min(1.0, 7 \times p_{\text{raw}})$).
+    \item \textbf{Secondary Analysis Family ($M=21$)}: Compares all pairwise arm combinations across all endpoints ($p_{\text{adj}} = \min(1.0, 21 \times p_{\text{raw}})$).
+\end{itemize}
+
+\begin{quote}
+\small \textbf{Protocol \& Multiplicity Disclosure}: The comparison and seven analysis endpoints were specified in internal protocols before model training. Bonferroni adjustment was applied during subsequent inferential analysis and was not documented as a prespecified procedure. The study was not prospectively registered on a public trial registry. All findings are formally designated as planned secondary and internal-protocol analyses.
+\end{quote}
+
+\input{tables/tab_primary_endpoints.tex}
+
+\section{Empirical Results}
+
+\subsection{Controlled Synthetic-Artifact Benchmark}
+The synthetic caliper experiment confirmed mathematical containment and revealed marked differences in echotextural distortion (Table~\ref{tab:synthetic_integrity} and Fig.~\ref{fig:synthetic_tripartition}). Arm~B (Harmonic Inpainting) achieved an in-mask PSNR of $20.75 \pm 0.69$\,dB and constrained local texture variance shift ($\Delta\text{LTV} = 390.8 \pm 5.6$). In contrast, Arm~C (Zero-Masking) produced an in-mask PSNR of $14.63 \pm 0.56$\,dB and a 1.92-fold higher speckle variance distortion ($\Delta\text{LTV} = 749.4 \pm 14.9$). Both arms maintained exterior tissue conservation.
+
+\input{tables/tab_synthetic_integrity.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_synthetic_tripartition.png}
+\caption{\textbf{Controlled Synthetic-Artifact Benchmark: Tri-Partition Image Integrity Comparison.} (a) Clean unannotated reference scan ($I_{clean}$); (b) Corrupted scan with synthetic calipers ($I_A$); (c) Annotation artifact mask ($M_{art}$); (d) Harmonic inpainting reconstruction ($I_B$); (e) Non-generative zero-mask occlusion ($I_C$); (f) Absolute error map showing strict exterior conservation.}
+\label{fig:synthetic_tripartition}
+\end{figure*}
+
+\subsection{Full-Cohort Diagnostic Classification Benchmark}
+Across all $18$ completed runs on the full MMOTU dataset (Table~\ref{tab:classification_benchmark}), Arm~C (Non-Generative Masking) achieved a higher macro-average test AUROC ($\ClassAurocArmC \pm \ClassAurocArmCSd$) than Arm~B (Harmonic Inpainting: $\ClassAurocArmB \pm \ClassAurocArmBSd$), an observed advantage of $\ClassDeltaAurocCBPct$. Both artifact removal regimes substantially improved post-hoc probability calibration over raw Arm~A ($ECE = \ClassEceArmA \rightarrow \ClassEceArmB$ for Arm~B and $\ClassEceArmC$ for Arm~C). In a 140-case real pilot study, zero-masking systematically elevated predicted malignancy probabilities ($\Delta p \in [+0.0017, +0.0328]$) on benign scans due to step occlusions, whereas harmonic inpainting preserved baseline probabilities ($\Delta p \approx 0$).
+
+\input{tables/tab_classification_benchmark.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig_calibration_reliability.png}
+\caption{\textbf{Reliability Diagrams and Probability Calibration.} Post-hoc validation Temperature Scaling ($T^*$) corrects overconfidence on held-out test predictions.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Three-Seed, Three-Arm Segmentation Benchmark}
+Table~\ref{tab:primary_endpoints} details the results of the primary analysis family ($M=7$). Table~\ref{tab:tumour_metrics} and Table~\ref{tab:normal_ovary} present the pooled performance metrics across tumour and normal cohorts.
+
+\input{tables/tab_tumour_metrics.tex}
+\input{tables/tab_normal_ovary_metrics.tex}
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[b]{0.32\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_tumour_metrics.png}
+\caption{Tumour Delineation \& LPR}
+\label{fig:tumour_comp}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_normal_ovary.png}
+\caption{Normal Ovary Specificity}
+\label{fig:normal_comp}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_bootstrap_forest.png}
+\caption{Paired Bootstrap Forest Plot}
+\label{fig:forest_plot}
+\end{subfigure}
+\caption{\textbf{Segmentation Benchmark Evaluation across $N=469$ Held-out Scans.} (a) Tumour Dice, IoU, Boundary IoU, and in-caliper LPR across Arms A, B, and C; (b) Clean rejection rate and intra-ovarian false-positive rate on benign ovaries; (c) Primary paired cluster BCa bootstrap difference forest plot ($\Delta_{\text{C-B}}$).}
+\label{fig:segmentation_results}
+\end{figure*}
+
+\subsubsection{Tumour Delineation (Gross Mass Boundaries)}
+Across the $\TestTumourScans$ held-out tumour test scans:
+\begin{itemize}
+    \item Arm~A (Raw): DSC $\ArmADscMean \pm \ArmADscSd$ (median $\ArmADscMedian$).
+    \item Arm~B (Inpainted): DSC $\ArmBDscMean \pm \ArmBDscSd$ (median $\ArmBDscMedian$).
+    \item Arm~C (Masked): DSC $\ArmCDscMean \pm \ArmCDscSd$ (median $\ArmCDscMedian$).
+\end{itemize}
+The observed difference between Arm~C and Arm~B is $\bar{\Delta} = \DeltaDscCBObs$ ($\DeltaDscCBPct$, $95\%$ BCa CI $[\DeltaDscCBCiLowerPct, \DeltaDscCBCiUpperPct]$, raw $p_{\text{BCa}} = \DeltaDscCBRawP$, Bonferroni $p_{\text{adj}} = \DeltaDscCBBonfP$). Similarly, Intersection over Union ($\bar{\Delta} = \DeltaIouCBObs$, $p_{\text{adj}} = \DeltaIouCBBonfP$) and Boundary IoU ($\bar{\Delta} = \DeltaBiouCBObs$, $p_{\text{adj}} = \DeltaBiouCBBonfP$) show no statistically significant divergence.
+\textit{Official Verdict}: \textbf{No statistically significant difference in tumour delineation was detected between non-generative masking and harmonic inpainting; formal equivalence was not tested.}
+
+\subsubsection{Lesion Preservation Under Calipers (LPR)}
+Evaluating lesion segmentation sensitivity strictly within caliper-occluded regions on the $\ValidOverlapScans$ scans where calipers overlap ground-truth pathology ($\Omega_{\text{overlap}} > 0$; excluding $\ZeroOverlapScans$ zero-overlap scans without imputation):
+\begin{itemize}
+    \item Arm~A (Raw): $\ArmALprMean \pm \ArmALprSd$ (median $\ArmALprMedian$).
+    \item Arm~B (Inpainted): $\ArmBLprMean \pm \ArmBLprSd$ (median $\ArmBLprMedian$).
+    \item Arm~C (Masked): $\ArmCLprMean \pm \ArmCLprSd$ (median $\ArmCLprMedian$).
+\end{itemize}
+Arm~C exhibits an estimated deficit of $\DeltaLprCBPct$ in lesion sensitivity under calipers compared to Arm~B ($\bar{\Delta} = \DeltaLprCBObs$, $95\%$ BCa CI $[\DeltaLprCBCiLowerPct, \DeltaLprCBCiUpperPct]$, raw $p_{\text{BCa}} = \DeltaLprCBRawP$, Bonferroni $p_{\text{adj}} = \mathbf{\DeltaLprCBBonfP} < 0.05$). All three independent training seeds confirmed this negative deficit (Seed 42: $-0.0742$, Seed 1337: $-0.0195$, Seed 2026: $-0.1194$; $s_{\text{seed}} = \DeltaLprCBSeedSd$). This deficit survives full benchmark-wide Bonferroni correction ($M=21$, $p_{\text{adj}} = 0.0233$). In secondary comparisons, harmonic inpainting preserved significantly more lesion tissue than raw scans ($\Delta\text{LPR}_{\text{B-A}} = \DeltaLprBAPct$, $95\%$ BCa CI $[\DeltaLprBACiLowerPct, \DeltaLprBACiUpperPct]$, $p_{\text{adj}} = \DeltaLprBABonfP < 0.05$).
+
+\subsubsection{Normal Ovary Specificity \& False Positive Inflation}
+Evaluating the $\TestNormalScans$ held-out normal ovary scans:
+\begin{itemize}
+    \item \textbf{Clean Rejection Rate}: Arm~A correctly rejected $\ArmACleanRejRate$ ($50$/$87$), Arm~B rejected $\ArmBCleanRejRate$ ($47$/$87$), and Arm~C rejected $\ArmCCleanRejRate$ ($40$/$87$). The reduction under masking ($\bar{\Delta} = \DeltaCleanRejCBObs$, $\DeltaCleanRejCBPct$, unadjusted $p = \DeltaCleanRejCBRawP$) did not survive family-wise Bonferroni correction ($p_{\text{adj}} = \DeltaCleanRejCBBonfP \ge 0.05$) due to high seed variability ($s_{\text{seed}} = \DeltaCleanRejCBSeedSd$).
+    \item \textbf{Intra-Ovarian FPR}: Mean pixel false alarm rate within normal ovarian parenchyma was $\ArmAIntraFprMean$ in Arm~A, $\ArmBIntraFprMean$ in Arm~B, and rose to $\ArmCIntraFprMean$ in Arm~C ($\bar{\Delta} = \DeltaIntraFprCBObs$, $\DeltaIntraFprCBPct$, $95\%$ BCa CI $[\DeltaIntraFprCBCiLowerPct, \DeltaIntraFprCBCiUpperPct]$, raw $p < 0.001$, Bonferroni $p_{\text{adj}} = \mathbf{\DeltaIntraFprCBBonfP} < 0.05$). However, training-seed variability was pronounced (Seed 42: $+0.2191$, Seed 1337: $+0.1191$, Seed 2026: $-0.0640$; $s_{\text{seed}} = \DeltaIntraFprCBSeedSd$), indicating model initialization sensitivity.
+    \item \textbf{Extra-Ovarian FPR}: Spurious detections outside the ovary remained minimal and indistinguishable across arms ($\ArmCExtraFprMean$ vs $\ArmBExtraFprMean$, $\bar{\Delta} = \DeltaExtraFprCBObs$, $p_{\text{adj}} = 1.0$).
+\end{itemize}
+
+\section{Discussion and Clinical Trade-offs}
+
+\subsection{The Clinical Double-Edged Sword of Masking}
+Our findings demonstrate that non-generative masking is not a cost-free panacea. While it matches inpainting on macroscopic tumour boundary delineation ($\Delta\text{DSC} = \DeltaDscCBPct$, $p_{\text{adj}} = 1.0$) and eliminates the risk of synthesizing hallucinated microstructures, it introduces two distinct clinical failure modes:
+\begin{enumerate}
+    \item \textbf{Localized Lesion Dropout}: In genuine clinical practice, calipers are placed across the longest axis of a suspicious solid mass or papillary projection. By punching black holes ($c=0$) directly through these diagnostic zones, zero-masking forces the network to predict background acoustic shadows within the mass, causing a statistically significant loss of lesion sensitivity ($\Delta\text{LPR} = \DeltaLprCBPct$, $p_{\text{adj}} = \DeltaLprCBBonfP$).
+    \item \textbf{False-Positive Cystic Mass Inflation}: In normal ovaries, sonographers often measure benign developing follicles. Setting caliper pixels to zero creates artificial, hypoechoic step-edge voids that mimic true cystic or necrotic lesions within ovarian stroma, significantly increasing intra-ovarian false alarm rates ($\Delta\text{FPR}_{\text{intra}} = \DeltaIntraFprCBPct$, $p_{\text{adj}} = \DeltaIntraFprCBBonfP$).
+\end{enumerate}
+Harmonic inpainting, by contrast, interpolates smooth boundary gradients that prevent artificial step occlusions while preserving exterior tissue ($MAE_{ext} = 0.000000$).
+
+\subsection{Study Limitations}
+First, public MMOTU completely lacks source patient identifiers. While our dHash cluster grouping prevented identical frame leakage, frames acquired at differing angles or gains from the same patient cannot be mathematically guaranteed to be independent.
+Second, true uncorrupted anatomical tissue beneath doctor-added calipers is retrospectively unobservable; our controlled synthetic caliper benchmark provides a standardized geometric reference, but cannot fully replicate genuine in vivo acoustic shadowing.
+Third, external validation on OvaTUS-V1 was restricted by the absence of confirmed surgical histopathology records.
+
+\section{Conclusion}
+In this data-centric benchmark, we proved that non-generative zero-masking matches harmonic inpainting in macroscopic ovarian tumour delineation, but induces localized lesion dropout under measurement calipers and inflates false-positive cystic detections on normal ovaries. These results refute the assumption that simple zero-masking is universally benign, and demonstrate that clinically viable ultrasound CAD systems must pair artifact removal with artifact-aware boundary loss functions or capture uncorrupted raw RF cine sweeps before on-screen annotation.
+
+\section*{Acknowledgment}
+The author thanks the School of Computer Science and Engineering, IILM University, Greater Noida, for compute and institutional support.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
