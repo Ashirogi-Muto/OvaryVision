@@ -427,5 +427,42 @@ This document is an **append-only** log of all fundamental architectural, scient
     - **Statistical Rigour**: BCa fallback frequency was 0% across all comparisons; rejected empty draws count was 0.
 - **Consequences**: Complete 9-run deliverables finalized in `outputs/benchmark_runs/segmentation_benchmark/final_three_seed_benchmark/`. Full test suite passing (86/86). All classification benchmark outputs remain 100% frozen.
 
+---
+
+## Decision D32: Statistical Inference Verification, Multiplicity Control, and Final Claims Register
+- **Date**: 2026-11-02
+- **Status**: Accepted & Audited
+- **Decision**: Publish complete statistical verification across all nine runs, audited BCa quantile inversions, applied Bonferroni multiplicity control for primary ($M=7$) and benchmark-wide ($M=21$) families, and codified approved vs prohibited statements in the final claims register (`outputs/final_research_audit/statistical_inference_verification/`).
+- **Rationale**:
+  - Replaced unsupported equivalence statements with: *"No statistically significant difference was detected; formal equivalence was not tested."*
+  - Formulated exact BCa quantile inversion dual to BCa confidence intervals and added null-centered bootstrap ($boot - obs\_diff$).
+  - Separated training-seed variability ($s_{\text{seed}}$) from scan-level bootstrap uncertainty ($\text{SE}_{\text{jack}}$).
+- **Consequences**: Deliverables archived in `outputs/final_research_audit/statistical_inference_verification/`.
+
+---
+
+## Decision D33: Programmatic LaTeX Manuscript Architecture and Empirical Data Consistency Framework
+- **Date**: 2026-11-17
+- **Status**: Accepted & Executed
+- **Decision**: Establish a programmatically bound LaTeX manuscript architecture (`manuscript/main.tex`, `references.bib`) driven by automated asset extraction (`scripts/generate_manuscript_assets.py`) that exports exact empirical data macros (`manuscript/data_macros.tex`), LaTeX tables (`manuscript/tables/`), and publication figures (`manuscript/figures/`). Verify with an end-to-end compilation script (`scripts/compile_manuscript.sh`) producing a 6-page IEEE TMI publication-ready PDF (`manuscript/main.pdf`).
+- **Rationale**:
+  - Eliminates manual transcription errors and hallucinations by dynamically generating macros for all $168$ constants and metrics cited in prose.
+  - Formally embeds all approved scientific claims and FWER-adjusted p-values from `final_claims_register.md`.
+- **Consequences**: Complete compiled manuscript (`manuscript/main.pdf`, 1.5MB, 6 pages) and test suite (`tests/test_manuscript_assets.py`, 89/89 tests passing).
+
+---
+
+## Decision D34: Local VPS Inference Serving Override, FastAPI Backend & Local React Studio
+- **Date**: 2026-12-02
+- **Status**: Accepted & Deployed Locally (Classification Full 18-Run GPU Fetch Pending Colab Assign)
+- **Decision**: Per explicit user instruction, override the prior OCI no-PyTorch/no-inference restriction for serving-only CPU inference inside an isolated `.venv` (`/home/ubuntu/major/.venv`). Deploy a local FastAPI inference & log-telemetry server (`src/ovaryvision/serving/`) bound strictly to `127.0.0.1:8100`, paired with a local React + TypeScript + Vite web studio (`frontend/`, `127.0.0.1:5174`, not deployed publicly).
+- **Rationale**:
+  - Hosts all 9 trained 3-arm U-Net ResNet-34 segmentation checkpoints (Arms A/B/C × Seeds 42/1337/2026) and available Arm A ConvNeXt-Small classification checkpoint (`best_model.pth`, calibrated $T^*=0.72$) with bounded LRU RAM caching and exact parity preprocessing.
+  - Enforces upload magic-byte validation, EXIF stripping, 10 MB / decompression-bomb caps, per-IP rate limiting, CRLF log sanitization, 10 MB × 5 rotating logging (`logs/api_inference.log`), and research-only clinical decision-support disclaimers.
+  - Leaves all frozen `full_benchmark/` CSV/JSON artifacts unmodified.
+- **Consequences**: `96/96` tests passing in `.venv` (`pip-audit` & `npm audit` zero vulnerabilities), Vite production build verified (`npm run build`), live backend hosted on `127.0.0.1:8100`, local frontend ready on `127.0.0.1:5174`.
+
+
+
 
 

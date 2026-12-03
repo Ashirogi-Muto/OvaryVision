@@ -1,0 +1,20 @@
+% 18-Run Classification Benchmark Table
+\begin{table*}[t]
+\centering
+\caption{\textbf{Full-Cohort 18-Run Diagnostic Classification Benchmark on MMOTU.} Evaluates modern convolutional backbones (ConvNeXt-Small and EfficientNet-B3) across three preprocessing conditions over three random seeds ($42, 1337, 2026$). Probability calibration evaluated on held-out test splits with validation-only post-hoc Temperature Scaling ($T^*$).}
+\label{tab:classification_benchmark}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Preprocessing Arm} & \textbf{CNN Backbone} & \textbf{Test AUROC} $\uparrow$ & \textbf{Calibrated ECE} $\downarrow$ & \textbf{Calibrated Brier} $\downarrow$ & \textbf{Train Time (s)} \\
+\midrule
+Arm A (Raw) & ConvNeXt-Small & 0.8374 (0.0911) & 0.0167 (0.0113) & 0.0303 (0.0043) & 103.3 \\
+Arm A (Raw) & EfficientNet-B3 & 0.8444 (0.1058) & 0.0122 (0.0066) & 0.0329 (0.0011) & 42.9 \\
+Arm B (Inpainted) & ConvNeXt-Small & 0.8296 (0.1002) & 0.0119 (0.0056) & 0.0323 (0.0016) & 107.2 \\
+Arm B (Inpainted) & EfficientNet-B3 & 0.7881 (0.1097) & 0.0064 (0.0027) & 0.0334 (0.0008) & 56.1 \\
+Arm C (Masked) & ConvNeXt-Small & 0.8243 (0.1067) & 0.0096 (0.0030) & 0.0317 (0.0030) & 107.2 \\
+Arm C (Masked) & EfficientNet-B3 & 0.8318 (0.1452) & 0.0097 (0.0065) & 0.0330 (0.0014) & 59.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,10 +1,10 @@
 # PROJECT_STATE.md — Continuous Project State Tracker: OvaryVision
 
-**Current Date / Timestamp**: 2026-11-01
-**Current Phase**: Three-Seed, Three-Arm Segmentation Benchmark Complete & Aggregated
-**Current Status**: Complete on `exp/full-cohort-benchmark` (Ready for Supervisor / User Review)
+**Current Date / Timestamp**: 2026-12-03
+**Current Phase**: Public Prototype Deployed (`https://prototype.ashi.studio` & `0.0.0.0:5174`) with Full 27-Model Inventory (`9` Segmentation + `18` Classification)
+**Current Status**: Kaggle `2× T4` 18-Run Classification Benchmark Completed (`36.91 min`), Verified (`weights_only=True`), and Hot-Reloaded; Nginx Proxy Manager (`prototype.ashi.studio`, SSL Cert 11), `vite preview` (`0.0.0.0:5174`), and FastAPI Backend (`127.0.0.1:8100`) Verified End-to-End (`97/97` `.venv` pytest)
 **Canonical Specification**: `SPEC.md` (v2.0.0)
-**Audit Documents**: `docs/MILESTONE_1_AUDIT.md`, `docs/FULL_COHORT_AUDIT_REPORT.md`, `docs/MMOTU_DATASET_COMPLETENESS_AUDIT.md`, `docs/SEGMENTATION_PRE-EXECUTION_AUDIT.md`
+**Audit Documents**: `docs/MILESTONE_1_AUDIT.md`, `docs/FULL_COHORT_AUDIT_REPORT.md`, `docs/MMOTU_DATASET_COMPLETENESS_AUDIT.md`, `docs/SEGMENTATION_PRE-EXECUTION_AUDIT.md`, `outputs/final_research_audit/statistical_inference_verification/statistical_verification_summary.md`
 
 ---
 
@@ -74,7 +74,18 @@ Establish a reproducible, leak-resistant, and clinically grounded data-centric b
 | `scripts/evaluate_synthetic_benchmark.py` | Automation | Implemented | Tri-partition comparative benchmark evaluator |
 | `scripts/generate_figures.py` | Visualization | Implemented | Vector SVG/PNG figures for synthetic benchmark & calibration |
 | `scripts/generate_tables.py` | Reporting | Implemented | LaTeX manuscript table generator for tri-partition integrity |
-| `tests/` | Quality Gate | Implemented | Automated pytest suite (**86 tests passing in 4.1s**) |
+| `tests/` | Quality Gate | Implemented | Automated pytest suite (**89 tests passing in 3.6s**) |
+| `scripts/generate_manuscript_assets.py` | Publication Engine | Implemented | Automated extraction of data macros, tables & figure assets |
+| `scripts/compile_manuscript.sh` | Publication Pipeline | Implemented | 3-pass LaTeX/BibTeX build producing `manuscript/main.pdf` |
+| `manuscript/main.tex` | Publication Manuscript | Implemented | Full 6-page IEEE TMI formatted academic paper |
+| `manuscript/references.bib` | Bibliography | Implemented | 20 canonical medical AI and statistical citations |
+| `manuscript/data_macros.tex` | Data Consistency | Implemented | 168 programmatically bound constants directly from data |
+| `manuscript/main.pdf` | Compiled Manuscript | Implemented | 6-page publication-ready PDF with figures, tables, and citations |
+| `tests/test_manuscript_assets.py` | Quality Gate | Implemented | Automated tests verifying data macros and compiled PDF |
+| `src/ovaryvision/serving/` | Model Backend API | Implemented & Live | FastAPI + CPU PyTorch inference server on `127.0.0.1:8100` (9 seg + 1 cls ready) |
+| `frontend/` | Local Web UI | Implemented & Live | React + TypeScript + Vite local studio on `127.0.0.1:5174` |
+| `scripts/colab_train_classification_models.py` | Remote GPU Trainer | Implemented | Automated 18-run classification `.pth` exporter for Colab/Kaggle |
+| `tests/test_serving_api.py` | Quality Gate | Implemented | Security, validation, log allowlist & live inference tests (`96/96` in `.venv`) |
 
 ---
 

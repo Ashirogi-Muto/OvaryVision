@@ -272,8 +272,8 @@ class SegmentationDataset(Dataset):
 def collate_seg_fn(batch):
     """Custom DataLoader collate function keeping metadata dicts uncollated."""
     if HAS_TORCH:
-        imgs = torch.stack([item[0] for item in batch])
-        masks = torch.stack([item[1] for item in batch])
+        imgs = torch.stack([torch.as_tensor(item[0]) for item in batch])
+        masks = torch.stack([torch.as_tensor(item[1]) for item in batch])
     else:
         imgs = np.stack([item[0] for item in batch])
         masks = np.stack([item[1] for item in batch])

@@ -1,0 +1,21 @@
+% Designated Primary Analysis Family Table (Arm C vs Arm B, M=7)
+\begin{table*}[t]
+\centering
+\caption{\textbf{Designated Primary Analysis Family: Pairwise Comparison between Non-Generative Masking (Arm~C) and Harmonic Inpainting (Arm~B) across Multi-Seed Segmentation Models.} All point estimates reflect three-seed scan-level means evaluated across the $469$ official held-out test scans ($382$ tumour, $87$ normal ovary). Confidence intervals are derived from $B=2{,}000$ paired pseudo-patient cluster BCa bootstrap resamples across $K=454$ test clusters. Adjusted $p$-values reflect Bonferroni Family-Wise Error Rate control across the seven primary endpoints ($p_{\text{adj}} = \min(1.0, 7 \times p_{\text{raw}})$). Bold values denote statistical significance surviving primary Bonferroni adjustment ($p_{\text{adj}} < 0.05$).}
+\label{tab:primary_endpoints}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Endpoint / Metric} & \textbf{Cohort} & $\bar{\Delta}_{\text{C-B}}$ & \textbf{95\% BCa CI} & $s_{\text{seed}}$ & $p_{\text{raw}}$ & $p_{\text{adj}}$ ($M=7$) & \textbf{Statistical Verdict} \\
+\midrule
+Tumour Dice (DSC) & Tumour ($N=382$) & +0.0019 & $[-0.0070, +0.0131]$ & 0.0199 & 0.6551 & 1.0 & Not Significant ($p_{\text{adj}} = 1.0$) \\
+Tumour IoU & Tumour ($N=382$) & -0.0015 & $[-0.0105, +0.0091]$ & 0.0187 & 0.8185 & 1.0 & Not Significant ($p_{\text{adj}} = 1.0$) \\
+Tumour Boundary IoU ($d=2$\,px) & Tumour ($N=382$) & +0.0013 & $[-0.0008, +0.0036]$ & 0.0029 & 0.2397 & 1.0 & Not Significant ($p_{\text{adj}} = 1.0$) \\
+Lesion Preserv. Ratio (LPR) & Overlap ($N=193$) & \textbf{-0.0710} & $[-0.0969, -0.0460]$ & 0.0500 & 0.0011 & \textbf{0.0078} & \textbf{Significant ($p_{\text{adj}} < 0.05$)} \\
+Normal Ovary Clean Rejection & Normal ($N=87$) & -0.0805 & $[-0.1515, -0.0152]$ & 0.2560 & 0.0185 & 0.1298 & Nominal ($p_{\text{adj}} \ge 0.05$) \\
+Normal Ovary Intra-Ovarian FPR & Normal ($N=87$) & \textbf{+0.0914} & $[+0.0532, +0.1382]$ & 0.1435 & < 0.001 & \textbf{0.0035} & \textbf{Significant ($p_{\text{adj}} < 0.05$)} \\
+Normal Ovary Extra-Ovarian FPR & Normal ($N=87$) & -0.0003 & $[-0.0030, +0.0023]$ & 0.0018 & 0.8316 & 1.0 & Not Significant ($p_{\text{adj}} = 1.0$) \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

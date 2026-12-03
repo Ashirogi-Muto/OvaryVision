@@ -1,0 +1,17 @@
+% Normal Ovary Specificity Table
+\begin{table}[t]
+\centering
+\caption{\textbf{Normal Ovary Specificity and False-Positive Rates ($N=87$ Held-out Normal Scans).} Clean Rejection denotes scans with zero false-positive tumour pixels. Intra- and Extra-Ovarian FPR represent pixel false alarm rates within and outside anatomical ovarian boundaries.}
+\label{tab:normal_ovary}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Arm} & \textbf{Clean Rej.} $\uparrow$ & \textbf{Intra FPR} $\downarrow$ & \textbf{Extra FPR} $\downarrow$ \\
+\midrule
+Arm A (Raw) & 50/87 (57.5\%) & 14.14\% (24.05\%) & 0.93\% (2.45\%) \\
+Arm B (Inpainted) & 47/87 (54.0\%) & 13.23\% (22.71\%) & 1.21\% (2.93\%) \\
+Arm C (Masked) & 40/87 (46.0\%) & 22.38\% (24.15\%) & 1.18\% (2.40\%) \\
+\bottomrule
+\end{tabular}
+\end{table}

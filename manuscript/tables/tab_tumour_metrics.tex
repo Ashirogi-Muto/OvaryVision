@@ -1,0 +1,23 @@
+% Tumour Delineation & Lesion Preservation Table
+\begin{table*}[t]
+\centering
+\caption{\textbf{Tumour Delineation and In-Caliper Lesion Preservation across Preprocessing Arms.} Values denote mean (standard deviation) and [median, IQR] across $N=382$ held-out tumour test scans (and $N=193$ valid overlap scans for LPR), averaged across three training seeds ($42, 1337, 2026$).}
+\label{tab:tumour_metrics}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Preprocessing Arm} & \textbf{Dice (DSC)} $\uparrow$ & \textbf{IoU} $\uparrow$ & \textbf{Boundary IoU} $\uparrow$ & \textbf{Lesion Preserv. (LPR)} $\uparrow$ \\
+\midrule
+\multirow{2}{*}{Arm A (Raw)} & 0.8073 (0.2490) & 0.7368 (0.2579) & 0.0717 (0.0519) & 0.4105 (0.3253) \\
+ & \scriptsize [0.9098, 0.1672] & \scriptsize [0.8349, 0.2574] & \scriptsize [0.0614, 0.0713] & \scriptsize [0.3727, 0.5556] \\
+\addlinespace[4pt]
+\multirow{2}{*}{Arm B (Inpainted)} & 0.8172 (0.2401) & 0.7474 (0.2493) & 0.0724 (0.0511) & 0.4584 (0.3487) \\
+ & \scriptsize [0.9117, 0.1459] & \scriptsize [0.8409, 0.2270] & \scriptsize [0.0623, 0.0730] & \scriptsize [0.4526, 0.6480] \\
+\addlinespace[4pt]
+\multirow{2}{*}{Arm C (Masked)} & 0.8191 (0.2168) & 0.7459 (0.2310) & 0.0737 (0.0511) & 0.3873 (0.3389) \\
+ & \scriptsize [0.9002, 0.1729] & \scriptsize [0.8200, 0.2565] & \scriptsize [0.0629, 0.0659] & \scriptsize [0.3056, 0.6071] \\
+\addlinespace[4pt]
+\bottomrule
+\end{tabular}
+\end{table*}
