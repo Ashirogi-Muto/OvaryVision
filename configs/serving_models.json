@@ -1,0 +1,11 @@
+{
+  "active_slots": {
+    "seg:arm_a_raw": "seg:arm_a_raw:resnet34:42",
+    "seg:arm_b_inpainted": "seg:arm_b_inpainted:resnet34:42",
+    "seg:arm_c_masked": "seg:arm_c_masked:resnet34:42",
+    "cls:arm_a_raw": "cls:arm_a_raw:convnext_small:42",
+    "cls:arm_b_inpainted": "cls:arm_b_inpainted:convnext_small:42",
+    "cls:arm_c_masked": "cls:arm_c_masked:convnext_small:42"
+  },
+  "custom_models": []
+}

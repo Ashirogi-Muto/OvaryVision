@@ -53,3 +53,23 @@ outputs/logs/*
 scratch/
 .tmp/
 tmp/
+
+# Frontend dependencies, build output, and temporary inference uploads
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+data/interim/api_uploads/
+backend.pid
+
+# LaTeX compilation artifacts
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
