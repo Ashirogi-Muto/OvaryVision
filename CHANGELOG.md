@@ -4,6 +4,54 @@ All notable changes to the OvaryVision codebase and research specifications are 
 
 ---
 
+## [0.7.1] — 2026-12-03
+### Added & Updated (Kaggle 2× T4 18-Model Completion & `prototype.ashi.studio` HTTPS Proxy)
+- **Parallel 2× T4 Classification Runner (`kaggle_run_cls_18/train_cls18_t4x2.py`, `scripts/sync_kaggle_cls18.sh`)**:
+  - Trained all 18 classification models (`arm_{a_raw,b_inpainted,c_masked}` × `convnext_small`, `efficientnet_b3` × seeds `42, 1337, 2026`) in `36.91 min` on Kaggle `2× T4`, downloaded and verified all 18 `weights_only=True` checkpoints into `outputs/benchmark_runs/classification_checkpoints/`, and refreshed live backend (`9` segmentation + `18` classification = `27` models active).
+- **Public Frontend Binding & Nginx Proxy Manager Routing**:
+  - Updated `frontend/vite.config.ts`, `frontend/package.json`, and `frontend/src/config.ts` so production `vite preview` listens on `0.0.0.0:5174` with `allowedHosts` protection and same-origin `/api` proxying to `127.0.0.1:8100`; added `scripts/run_frontend.sh`.
+  - Updated `src/ovaryvision/serving/config.py`, `.env.example`, and `_client_key()` in `src/ovaryvision/serving/app.py` for `prototype.ashi.studio` CORS + proxy-aware rate limiting.
+  - Opened UFW `5174/tcp` and created Nginx Proxy Manager Host `12` (`prototype.ashi.studio` → `http://172.17.0.1:5174` with Let's Encrypt cert `11`, SSL forced, HSTS, `client_max_body_size 15m`, `180s` proxy timeouts).
+- **Verification**:
+  - Verified live `https://prototype.ashi.studio/`, `https://prototype.ashi.studio/api/health`, `POST https://prototype.ashi.studio/api/infer-sample/1427`, `97/97` `.venv` pytest (`89 passed, 1 skipped` system pytest), `pip-audit` and `npm audit` clean, Vite build `2.98s`.
+
+---
+
+## [0.7.0] — 2026-12-02
+### Added (Local VPS Model Hosting Backend & Local Interactive Frontend)
+- **VPS Inference & Telemetry API (`src/ovaryvision/serving/`)**:
+  - Added FastAPI server (`app.py`, `config.py`, `model_registry.py`, `inference.py`, `security.py`) hosted locally on `127.0.0.1:8100` inside isolated `.venv`.
+  - Hosts all 9 trained 3-arm U-Net ResNet-34 segmentation checkpoints and Arm A ConvNeXt-Small classification checkpoint (`optimal_temperature = 0.72`) with LRU caching and `weights_only=True` safe loading.
+  - Exposes endpoints for upload inference (`/api/infer`), held-out MMOTU test sample evaluation (`/api/infer-sample/{id}`), live/historical rotated log inspection (`/api/logs/*`), modular active-slot switching & hot-reload (`/api/models/activate`, `/api/models/refresh`, `/api/models/evict`), and benchmark registry/metrics (`/api/models`, `/api/benchmark-summary`).
+  - Added security hardening: Pillow magic-byte validation, pixel bomb limit, EXIF stripping, SVG/markup rejection, CRLF log sanitization, sliding-window rate limiter, security headers, and rotated `10MB x 5` `logs/api_inference.log`.
+- **Local Web Frontend (`frontend/`)**:
+  - Added React + TypeScript + Vite local web interface (`127.0.0.1:5174`, not deployed publicly) with synchronized 3-arm visual inspection (Caliper overlay, Raw, Harmonic Inpainted, Zero-Masked contours, binary masks & probability heatmaps), active slot checkpoint switcher, per-request stage timing waterfalls, live log tailing/filtering, and benchmark tables.
+- **Remote 18-Run Classification Checkpoint Trainer (`scripts/colab_train_classification_models.py`, `scripts/launch_colab_cls_training.sh`)**:
+  - Authored GPU script saving `weights_only=True`-safe `best_model.pth` state dicts across all 18 classification runs without modifying frozen `full_benchmark/` files.
+- **Verification**:
+  - `97/97` tests passing in `.venv` (`tests/test_serving_api.py` + full suite; `89 passed, 1 skipped` in system `pytest`), `pip-audit` and `npm audit` reported 0 vulnerabilities, Vite build succeeded in 2.70s.
+
+---
+
+## [0.6.0] — 2026-11-17
+### Added & Completed (Programmatic LaTeX Manuscript Draft, Data Consistency Engine & PDF Compilation)
+- **Automated Manuscript Asset Generator (`scripts/generate_manuscript_assets.py`)**:
+  - Dynamically extracts 168 empirical metrics, sample sizes, training times, and FWER-adjusted p-values from verified audit tables.
+  - Automatically exports `manuscript/data_macros.tex` to ensure zero-hallucination data consistency in manuscript prose.
+  - Generates 6 formatted LaTeX tables: `tab_primary_endpoints.tex`, `tab_tumour_metrics.tex`, `tab_normal_ovary_metrics.tex`, `tab_classification_benchmark.tex`, `tab_synthetic_integrity.tex`, and `tab_training_summary.tex`.
+  - Ingests and packages 5 high-resolution figures into `manuscript/figures/`.
+- **Publication Manuscript & Bibliography (`manuscript/main.tex`, `manuscript/references.bib`)**:
+  - Authored complete IEEE Transactions on Medical Imaging (TMI) formatted 6-page research manuscript.
+  - Covers clinical background, dataset governance, CDFI sub-modality stratification, 3-arm preprocessing engine, 18-run classification benchmark, 9-run 3-seed segmentation benchmark, and multiplicity-controlled paired cluster bootstrap analysis.
+  - Codified approved scientific claims strictly per `final_claims_register.md`.
+  - Real, verified bibliography across 20 canonical medical AI and statistical citations.
+- **End-to-End Compilation Pipeline (`scripts/compile_manuscript.sh`)**:
+  - Compiles clean 3-pass PDF (`manuscript/main.pdf`, 1.5MB, 6 pages) with zero unresolved citations or broken cross-references.
+- **Automated Quality Gate (`tests/test_manuscript_assets.py`)**:
+  - Added test suite verifying manuscript assets, macro definitions, and compiled PDF existence (89/89 tests passing).
+
+---
+
 ## [0.5.0] — 2026-11-01
 ### Added & Completed (Full Nine-Run Three-Seed Segmentation Benchmark & Multi-Seed Statistical Aggregation)
 - **G4 Blackwell Training of Seeds 1337 and 2026**:

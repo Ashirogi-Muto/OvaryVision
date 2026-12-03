@@ -197,3 +197,31 @@ This document outlines the end-to-end execution roadmap for the OvaryVision rese
 - **Expected Files**: `scripts/generate_figures.py`, `scripts/generate_tables.py`, `outputs/figures/synthetic_benchmark_tripartition.svg`, `outputs/figures/calibration_reliability_diagrams.svg`, `outputs/figures/table1_synthetic_integrity.tex`
 - **Status**: **Complete**.
 
+### Task 5.4: Academic Manuscript Authoring & Programmatic PDF Compilation
+- **Goal**: Author full 6-page IEEE TMI publication manuscript with strict programmatic data consistency driven by auto-extracted empirical macros, formatted tables, high-resolution figures, and canonical bibliography.
+- **Dependencies**: Task 5.1, Task 5.2, Task 5.3.
+- **Expected Files**: `scripts/generate_manuscript_assets.py`, `scripts/compile_manuscript.sh`, `manuscript/main.tex`, `manuscript/references.bib`, `manuscript/data_macros.tex`, `manuscript/main.pdf`, `tests/test_manuscript_assets.py`
+- **Acceptance Criteria**: 0 broken citations, 0 undefined references, 100% data consistency via auto-generated macros, clean 3-pass PDF compilation.
+- **Status**: **Complete**.
+
+---
+
+## Milestone 6: Local Model Serving Backend & Interactive Frontend Studio
+**Goal**: Host trained checkpoints locally on this VPS (`127.0.0.1:8100`) via FastAPI CPU inference and provide a local React/Vite frontend (`127.0.0.1:5174`) showing synchronized 3-arm outputs, calibrated malignancy risk, execution traces, and live rotated logs.  
+**Target Platform**: OCI Local Loopback (`127.0.0.1`) + External GPU Weight Sync (`scripts/colab_train_classification_models.py`)  
+**Status**: **Core VPS Model Service & Local Frontend Complete (Remote Full-Classification Weight Sync In Progress)**
+
+### Task 6.1: FastAPI Inference Backend & Security Hardening
+- **Expected Files**: `src/ovaryvision/serving/`, `requirements-serving.txt`, `scripts/run_backend.sh`, `tests/test_serving_api.py`
+- **Status**: **Complete** (`127.0.0.1:8100` live, 96/96 tests passing in `.venv`, `pip-audit` clean).
+
+### Task 6.2: Local React + TypeScript Inference Studio & Log Viewer
+- **Expected Files**: `frontend/`
+- **Status**: **Complete** (`127.0.0.1:5174` local dev server & production build verified, `npm audit` clean).
+
+### Task 6.3: Remote GPU Training & Sync of All 18 Classification Checkpoints
+- **Expected Files**: `scripts/colab_train_classification_models.py`, `outputs/benchmark_runs/classification_checkpoints/`
+- **Status**: **In Progress** (Colab G4 upstream HTTP 502 / slow assign; currently retrying Colab `L4`).
+
+
+
